@@ -1,0 +1,18 @@
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Nama produk *</label><input name="name" class="form-control" value="{{ old('name',$product->name) }}" required placeholder="Contoh: Charger Type-C 20W"></div>
+<div class="col-md-6"><label class="form-label">SKU / kode produk *</label><input name="sku" class="form-control" value="{{ old('sku',$product->sku) }}" required placeholder="Contoh: AKS-001"></div>
+<div class="col-md-6"><label class="form-label">Jenis produk *</label><select name="product_type" id="product_type" class="form-select" required><option value="physical" @selected(old('product_type',$product->product_type)==='physical')>Barang fisik / aksesoris</option><option value="pulsa" @selected(old('product_type',$product->product_type)==='pulsa')>Pulsa</option><option value="data" @selected(old('product_type',$product->product_type)==='data')>Paket data</option></select></div>
+<div class="col-md-6"><label class="form-label">Kategori</label><input name="category" class="form-control" value="{{ old('category',$product->category) }}" placeholder="Charger, Casing, Pulsa..."></div>
+<div class="col-md-6"><label class="form-label">Operator (khusus pulsa/data)</label><input name="operator" class="form-control" value="{{ old('operator',$product->operator) }}" placeholder="Telkomsel, XL, Indosat..."></div>
+<div class="col-md-6"><label class="form-label">Deskripsi</label><input name="description" class="form-control" value="{{ old('description',$product->description) }}" placeholder="Keterangan produk (opsional)"></div>
+<div class="col-md-6"><label class="form-label">Harga modal (Rp) *</label><input type="number" min="0" step="100" name="cost_price" class="form-control" value="{{ old('cost_price',$product->cost_price ?? 0) }}" required></div>
+<div class="col-md-6"><label class="form-label">Harga jual (Rp) *</label><input type="number" min="0" step="100" name="selling_price" class="form-control" value="{{ old('selling_price',$product->selling_price ?? 0) }}" required></div>
+<div class="col-md-6 stock-field"><label class="form-label">Stok awal</label><input type="number" min="0" name="stock" class="form-control" value="{{ old('stock',$product->stock ?? 0) }}"></div>
+<div class="col-md-6 stock-field"><label class="form-label">Batas minimum stok</label><input type="number" min="0" name="min_stock" class="form-control" value="{{ old('min_stock',$product->min_stock ?? 0) }}"></div>
+<div class="col-12"><div class="form-check form-switch"><input type="checkbox" class="form-check-input" name="tracks_stock" value="1" id="tracks_stock" @checked(old('tracks_stock',$product->exists?$product->tracks_stock:true))><label class="form-check-label" for="tracks_stock">Kelola stok fisik produk ini</label><div class="form-hint">Matikan untuk pulsa/paket data yang stoknya dikelola penyedia layanan.</div></div></div>
+<div class="col-12"><div class="form-check form-switch"><input type="checkbox" class="form-check-input" name="is_active" value="1" id="is_active" @checked(old('is_active',$product->exists?$product->is_active:true))><label class="form-check-label" for="is_active">Produk aktif dan tampil di katalog</label></div></div></div>
+@push('scripts')<script>
+const typeSelect=document.getElementById('product_type'),track=document.getElementById('tracks_stock');
+function syncStock(){const physical=typeSelect.value==='physical';document.querySelectorAll('.stock-field').forEach(e=>e.classList.toggle('d-none',!physical));if(!physical)track.checked=false;else track.checked=true;}
+typeSelect.addEventListener('change',syncStock);syncStock();
+</script>@endpush
