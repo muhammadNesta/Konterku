@@ -35,12 +35,17 @@ class SaleController extends Controller
         ]);
 
         $sale = DB::transaction(function () use ($data, $request) {
+            $quantities = [];
+            foreach ($data['items'] as $row) {
+                $productId = (int) $row['product_id'];
+                $quantities[$productId] = ($quantities[$productId] ?? 0) + (int) $row['quantity'];
+            }
+
             $lines = [];
             $total = 0;
-            foreach ($data['items'] as $row) {
-                $product = Product::whereKey($row['product_id'])->lockForUpdate()->firstOrFail();
+            foreach ($quantities as $productId => $quantity) {
+                $product = Product::whereKey($productId)->lockForUpdate()->firstOrFail();
                 if (!$product->is_active) throw ValidationException::withMessages(['items' => 'Ada produk yang sudah nonaktif.']);
-                $quantity = (int) $row['quantity'];
                 if ($product->tracks_stock && $product->stock < $quantity) {
                     throw ValidationException::withMessages(['items' => "Stok {$product->name} tidak mencukupi."]);
                 }
