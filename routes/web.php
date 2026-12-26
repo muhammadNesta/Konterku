@@ -1,12 +1,12 @@
 <?php
 
-use App\\Http\\Controllers\\AuthController;
-use App\\Http\\Controllers\\CatalogController;
-use App\\Http\\Controllers\\DashboardController;
-use App\\Http\\Controllers\\ProductController;
-use App\\Http\\Controllers\\RestockController;
-use App\\Http\\Controllers\\SaleController;
-use Illuminate\\Support\\Facades\\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RestockController;
+use App\Http\Controllers\SaleController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', [CatalogController::class, 'index'])->name('catalog');
 Route::middleware('guest')->group(function () {
